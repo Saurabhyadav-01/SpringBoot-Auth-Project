@@ -32,9 +32,6 @@ public class User implements UserDetails {
     private Instant createdAt = Instant.now();
     private Instant updatedAt = Instant.now();
 
-
-
-
     @Enumerated(EnumType.STRING)
     private Provider provider = Provider.LOCAL;
     private  String providerId;
@@ -44,8 +41,10 @@ public class User implements UserDetails {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
+    // yaha koi column nhi banta
+    // role table ke saath mapping hoti hai.
 
-    @PrePersist
+    @PrePersist //runs right before the creation of the entity
     protected void onCreate() {
         Instant now = Instant.now();
         if (createdAt == null) createdAt = now;
