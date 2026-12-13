@@ -51,7 +51,8 @@ public class UserController {
 
     //get user by id
     //api/v1/users/{userId}
-    @PreAuthorize("hasRole('"+ AppConstants.ADMIN_ROLE +"')")
+    @PreAuthorize("hasRole('"+ AppConstants.ADMIN_ROLE +"')") //it needs string as input and
+    // this cmplex thing will be resolved as single quot string
     @GetMapping("/{userId}")
     public ResponseEntity<UserDto> getUserById(@PathVariable("userId") String userId) {
         return ResponseEntity.ok(userService.getUserById(userId));
