@@ -65,7 +65,7 @@ logging:
 
 security:
   jwt:
-    secret: ${JWT_SECRET:saiofal;vkasfbehwqpofhjashofjaswfpojasfvbafop[hfifonfo[shjfwefjjfslajfsahfoshffasnbash[f}
+    secret: ${JWT_SECRET:ZQz/arTlMBh6B13eTOM21OPiOTaZ/Ro3YC8r91nfSqjPoQYXyC6kIHTOhlCLWk92HtPnxqMQlW1quzpz5oQ7ww==}
     issuer: ${JWT_ISSUER:api.substring.com}
     access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:600}
     refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:86400}
