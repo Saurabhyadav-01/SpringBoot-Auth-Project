@@ -61,8 +61,15 @@ public class SecurityConfig {
                                 .requestMatchers(AppConstants.AUTH_ADMIN_URLS).hasRole(AppConstants.ADMIN_ROLE)
                                 .requestMatchers(AppConstants.AUTH_GUEST_URLS).hasRole(AppConstants.GUEST_ROLE)
                                 .anyRequest().authenticated())
-                .oauth2Login(oauth2 ->
-                        oauth2.successHandler(successHandler).failureHandler(null))
+//                .oauth2Login(oauth2 ->
+//                        oauth2.successHandler(successHandler).failureHandler(null))
+                .oauth2Login(oauth2 -> oauth2
+                        .successHandler(successHandler)
+                        .failureHandler((request, response, exception) -> {
+                            System.out.println(exception.getMessage());
+                            exception.printStackTrace();
+                            response.setStatus(401);
+                        }))
                 .logout(AbstractHttpConfigurer::disable)
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, e) -> {
                     response.setStatus(401);                     //error message..    e.printStackTrace();

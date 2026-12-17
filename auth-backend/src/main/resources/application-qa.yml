@@ -19,6 +19,9 @@ spring:
   #      leak-detection-threshold: 0
   #      initialization-fail-timeout: -1
 
+  config:
+    import: "optional:file:.env[.properties]"
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -33,8 +36,8 @@ spring:
       client:
         registration:
           google:
-            client-id: ${GOOGLE_CLIENT_ID:test-client-id}
-            client-secret: ${GOOGLE_CLIENT_SECRET:test-client-secret}
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
             #/login/oauth2/code/google
             scope:
@@ -42,8 +45,8 @@ spring:
               - profile
               - openid
           github:
-            client-id: ${GITHUB_CLIENT_ID:test-client-id}
-            client-secret: ${GITHUB_CLIENT_SECRET:test-client-secret}
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
             #/login/oauth2/code/github
             scope:
@@ -66,7 +69,7 @@ logging:
 security:
   jwt:
     secret: ${JWT_SECRET:ZQz/arTlMBh6B13eTOM21OPiOTaZ/Ro3YC8r91nfSqjPoQYXyC6kIHTOhlCLWk92HtPnxqMQlW1quzpz5oQ7ww==}
-    issuer: ${JWT_ISSUER:api.substring.com}
+    issuer: ${JWT_ISSUER:api.saurabh.com}
     access-ttl-seconds: ${JWT_ACCESS_TTL_SECONDS:600}
     refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:86400}
     refresh-token-cookie-name: ${JWT_REFRESH_COOKIE_NAME:refreshToken}
